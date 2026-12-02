@@ -4,6 +4,7 @@ import {
   BrainCircuit,
   Compass,
   GitBranch,
+  Map as MapIcon,
   Network,
   Sigma,
   Sparkles,
@@ -106,6 +107,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       desc: 'Play, pause, and step through BFS, DFS, and Dijkstra’s shortest path with live queue/stack/distance inspection.',
       icon: GitBranch,
     },
+    {
+      page: 'map',
+      title: 'Java Route Map',
+      badge: 'Interactive Map',
+      desc: 'Plan shortest and alternative driving routes across 68 Java Island cities on OpenStreetMap with OSRM and Dijkstra highway graphs.',
+      icon: MapIcon,
+    },
   ];
 
   return (
@@ -156,6 +164,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               >
                 <BrainCircuit className="h-4 w-4" />
                 Launch GNN Simulator
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate('map')}
+                className="inline-flex items-center gap-2 rounded-xl border border-[#6C0820]/20 bg-[#FAF2F2] px-5 py-3 text-sm font-bold text-[#6C0820] transition hover:-translate-y-0.5 hover:border-[#6C0820] hover:bg-[#F2DCDB]/70"
+              >
+                <MapIcon className="h-4 w-4" />
+                Java Route Map
               </button>
             </div>
 
@@ -282,7 +298,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {features.map((f) => {
             const Icon = f.icon;
             return (

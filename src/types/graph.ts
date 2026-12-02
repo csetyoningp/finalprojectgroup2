@@ -4,6 +4,7 @@ export type PageId =
   | 'explorer'
   | 'gnn'
   | 'algorithms'
+  | 'map'
   | 'team'
   | 'about';
 

@@ -4,6 +4,7 @@ import {
   BrainCircuit,
   GitBranch,
   Home,
+  Map as MapIcon,
   Menu,
   Network,
   Sigma,
@@ -49,6 +50,12 @@ const NAV_ITEMS: {
     label: 'Graph Algorithms',
     shortDesc: 'BFS, DFS & Dijkstra',
     icon: GitBranch,
+  },
+  {
+    id: 'map',
+    label: 'Java Route Map',
+    shortDesc: 'Interactive Pulau Jawa',
+    icon: MapIcon,
   },
   { id: 'team', label: 'Team Profile', shortDesc: 'Group 2 Members', icon: Users },
   {

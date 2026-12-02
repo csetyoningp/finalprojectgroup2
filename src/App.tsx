@@ -6,6 +6,7 @@ import { PlaygroundPage } from './pages/PlaygroundPage';
 import { ExplorerPage } from './pages/ExplorerPage';
 import { GnnSimulatorPage } from './pages/GnnSimulatorPage';
 import { AlgorithmsPage } from './pages/AlgorithmsPage';
+import { JavaMapPage } from './pages/JavaMapPage';
 import { TeamPage } from './pages/TeamPage';
 import { AboutPage } from './pages/AboutPage';
 import { PageId } from './types/graph';
@@ -16,6 +17,7 @@ const VALID_PAGES: PageId[] = [
   'explorer',
   'gnn',
   'algorithms',
+  'map',
   'team',
   'about',
 ];
@@ -55,6 +57,7 @@ export const App: React.FC = () => {
         {activePage === 'explorer' && <ExplorerPage onNavigate={navigate} />}
         {activePage === 'gnn' && <GnnSimulatorPage onNavigate={navigate} />}
         {activePage === 'algorithms' && <AlgorithmsPage onNavigate={navigate} />}
+        {activePage === 'map' && <JavaMapPage />}
         {activePage === 'team' && <TeamPage />}
         {activePage === 'about' && <AboutPage onNavigate={navigate} />}
       </Layout>
