@@ -1,7 +1,9 @@
-node_modules/
-dist/
+.venv/
+venv/
 __pycache__/
 *.pyc
+*.pyo
+.pytest_cache/
 .DS_Store
 *.local
 .env
