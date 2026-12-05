@@ -253,12 +253,19 @@ def render_graph_matrix_page() -> None:
 
                 num_nodes = st.slider("Number of Nodes", 2, 15, 6, key="viz_nodes")
                 max_edges = num_nodes * (num_nodes - 1) // 2
+                min_edges = 0 if max_edges <= 1 else 1
                 default_edges = min(8, max_edges)
+                if "viz_edges" not in st.session_state:
+                    st.session_state["viz_edges"] = default_edges
+                else:
+                    st.session_state["viz_edges"] = min(
+                        max(int(st.session_state["viz_edges"]), min_edges),
+                        max_edges,
+                    )
                 num_edges = st.slider(
                     "Number of Edges",
-                    1,
-                    max_edges,
-                    default_edges,
+                    min_value=min_edges,
+                    max_value=max_edges,
                     key="viz_edges",
                 )
 
